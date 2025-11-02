@@ -1,0 +1,55 @@
+
+## 🚀 Quick Start Guide
+
+### Step 1: Navigate to Project Directory
+
+```bash
+cd C:\CHAINAIM3003\mcp-servers\ProcureddApp3
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
+```
+
+This will install all required Node.js packages including:
+- Next.js (React framework)
+- Express (API server)
+- TypeScript
+- Tailwind CSS
+- And other dependencies
+
+### Step 3: Start KERIA Docker Containers
+
+Open a **new terminal** in the same directory and run:
+
+```bash
+# Stop any existing containers
+docker-compose down
+
+# Start fresh containers in detached mode
+docker-compose up -d
+```
+
+**What this does:**
+- Starts 2 KERIA agent containers (Buyer & Seller)
+- Starts 1 Witness container
+- Starts 1 Redis container for state management
+
+
+You should see 4 containers:
+- `keria-buyer` (Port 3901)
+- `keria-seller` (Port 3904)
+- `witness1` (Port 3907)
+- `keria-redis` (Port 6379)
+
+### Step 4: Start Identity API Server
+
+Open **another new terminal** in the same directory and run:
+
+```bash
+cd scripts
+node start-identity-api.mjs
+```
+
